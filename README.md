@@ -201,7 +201,7 @@ Four pages with a shared navigation panel:
 
 <p align="center">
   <img src="https://github.com/iqbal-data/customer-segmentation-rfm-powerbi/blob/main/Images/frequency%20value.png" width="30%" alt="Frequency Value by Segment" />
-  <img src="https://github.com/iqbal-data/customer-segmentation-rfm-powerbi/blob/main/Images/Recency%20value.png" width="30%" alt="Monetary Value by Segment" />
+  <img src="https://github.com/iqbal-data/customer-segmentation-rfm-powerbi/blob/main/Images/Recency%20Value.png" width="30%" alt="Monetary Value by Segment" />
   <img src="https://github.com/iqbal-data/customer-segmentation-rfm-powerbi/blob/main/Images/Monetary%20value.png" width="30%" alt="Recency Value by Segment" />
 </p>
 
@@ -245,14 +245,6 @@ Four pages with a shared navigation panel:
 | **Hibernating & Lost** | Use low-cost win-back email and survey campaigns, and cap the spend because their revenue share is under 1%. |
 | **Markets** | Study what drives high spend in Australia and test it in the US and Canada. |
 | **Age targeting** | Prioritise messaging and product mix for the 55 to 74 audience. |
-
-### Technical improvements to this project
-- Replace `TODAY()` with a **fixed analysis date** (last order date + 1) for Recency and Age.
-- Rework frequency scoring (e.g. rank-based or custom bins) to handle many one-time buyers.
-- Remove the duplicate score mappings in the `Segment` table.
-- Add a **date slicer, YoY trend and profit margin** (cost data is already in the model).
-- Add **Average Order Value** and **repeat-purchase rate** as headline KPIs.
-- Connect to a database or a relative file path so the report refreshes without editing paths.
 
 ---
 
