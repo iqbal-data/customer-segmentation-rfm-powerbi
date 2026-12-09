@@ -7,8 +7,10 @@
 
 > An interactive Power BI dashboard that shows **who the customers are**, **where the revenue comes from**, and **which customers to retain, grow or win back** using RFM segmentation.
 
-<!-- Add a dashboard screenshot here -->
-<!-- ![Dashboard Preview](images/dashboard_preview.png) -->
+<p align="center">
+  <img src="https://github.com/iqbal-data/customer-segmentation-rfm-powerbi/blob/main/Images/Customer_analysis.png" width="450">
+  <img src="https://github.com/iqbal-data/customer-segmentation-rfm-powerbi/blob/main/Images/Customer_segmentation.png" width="450">
+</p>
 
 ---
 
