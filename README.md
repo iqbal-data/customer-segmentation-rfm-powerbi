@@ -1,4 +1,4 @@
-# 📊 Customer Analytics Dashboard: Customer Segmentation with RFM Analysis (Power BI)
+# 📊 Customer Analytics Dashboard (RFM Analysis)
 
 ![Power BI](https://img.shields.io/badge/Power%20BI-F2C811?style=flat&logo=powerbi&logoColor=black)
 ![DAX](https://img.shields.io/badge/DAX-Analytics-blue)
@@ -16,12 +16,12 @@
 
 ## 📌 Introduction
 
-Knowing your customers is the first step to growing a business. This project analyses roughly three years of online sales (July 2005 to July 2008) from the **AdventureWorks** sample data warehouse. It combines two views in one report:
+Knowing your customers is the first step to growing a business. This project analyses roughly three years of online sales (July 2005 to July 2008) from the **Customer_data.xlsx**. It combines two views in one report:
 
 1. **Customer profile analysis:** sales by gender, marital status, age band, country and product.
 2. **RFM segmentation:** every customer is scored on **Recency**, **Frequency** and **Monetary value**, then placed into one of 11 behavioural segments, each with a recommended marketing action.
 
-The result is a decision-ready dashboard that helps a marketing team spend its budget on the right customers.
+The result is a decision-ready dashboard that helps a marketing team to know How much spend its budget on the right customers.
 
 ---
 
@@ -29,11 +29,9 @@ The result is a decision-ready dashboard that helps a marketing team spend its b
 
 | File | Description | Source |
 |---|---|---|
-| `AdventureWorksDW.xlsx` | Sales, customer, product, geography, date and territory tables | Microsoft AdventureWorks sample data warehouse (Excel version) |
+| `Customer_data.xlsx` | Sales, customer, product, geography, date and territory tables | In Datasets In Repository |
 | `RFM Table.xlsx` | Two helper sheets: (1) RFM score-to-segment mapping, (2) segment descriptions and marketing actions | Created by me for this project |
-| `Customer_Analytics.pbix` | The Power BI report | This repository |
-
-> 📍 **Note:** The queries in the `.pbix` point to a local folder (`E:\Customer Analytics Dashboard\`). After downloading, update the file paths in Power Query (see [How to Download and Use](#-how-to-download-and-use-the-project)).
+| `Customer_Analytics.pbix` | The Power BI report | In This Repository |
 
 ---
 
@@ -83,15 +81,6 @@ Sub-questions answered:
 | `Description` | Lookup | Segment, Description, Marketing Action |
 | `Age sort` | Lookup | Age band, Sort order |
 
-### Data model
-
-```
-DimProduct ─┐
-DimSalesTerritory ─┤
-DimCustomer ─────► FactInternetSales      (DimCustomer ──► DimGeography)
-Age sort ──► DimCustomer                  (Segment ──► Description)
-```
-
 ---
 
 ## 🎯 KPI Headline
@@ -113,7 +102,7 @@ Age sort ──► DimCustomer                  (Segment ──► Description)
 ## 🔍 Analysis
 
 ### 1. Data preparation (Power Query)
-- Loaded 7 tables from the AdventureWorks Excel workbook and 2 lookup sheets from the RFM workbook.
+- Loaded 7 tables from the Customer_data Excel workbook and 2 lookup sheets from the RFM workbook.
 - Kept only the columns needed from `DimCustomer`, `DimGeography` and `DimProduct` to keep the model light.
 - Renamed fields (e.g. `EnglishProductName` → `Product`, `EnglishCountryRegionName` → `Country`) and set correct data types, with key columns stored as text.
 
@@ -123,9 +112,9 @@ Age sort ──► DimCustomer                  (Segment ──► Description)
 
 ### 3. Feature engineering with DAX
 - **Age** calculated from `BirthDate`, **Age band** in 10-year buckets (45–54, 55–64, 65–74, 75–84, 85–94, >94).
-- **Recency** = days since the customer's last order.
-- **Frequency** = distinct count of orders.
-- **Monetary** = total sales per customer.
+- **Recency** = days since the customer's last order. Formula Used `DATEDIFF([Last_Transcation_date],TODAY(),DAY)`
+- **Frequency** = distinct count of orders. Formula Used `DISTINCTCOUNT(FactInternetSales[SalesOrderNumber])`
+- **Monetary** = total sales per customer. Formula Used `CALCULATE(SUM(FactInternetSales[SalesAmount]),ALLEXCEPT(FactInternetSales,FactInternetSales[CustomerKey]))`
 - **Quintile scoring (1 to 5)** for each metric using `PERCENTILE.INC` at the 20th, 40th, 60th and 80th percentiles, joined into a 3-digit **RFM score** (e.g. `555` = best).
 
 ### 4. Segmentation
@@ -146,10 +135,18 @@ Four pages with a shared navigation panel:
 ## 📈 Every KPI Depth Explained and Insights
 
 ### 1) Total Sales: **$29.36M**
+<p align="left">
+  <img src="https://github.com/iqbal-data/customer-segmentation-rfm-powerbi/blob/main/Images/Total_sales.png" alt="Bank Loan KPI Summary" width="180">
+</p>
+
 - **What it is:** The sum of `SalesAmount` across all online orders.
 - **Insight:** Sales are almost perfectly balanced between **Female ($14.81M, 50.5%)** and **Male ($14.55M, 49.5%)** customers, and between **Married ($15.19M, 51.7%)** and **Single ($14.17M, 48.3%)**. Gender or marital status alone is *not* a strong targeting lever. Behaviour (RFM) and age are far more useful.
 
 ### 2) Total Customers: **18,484**
+<p align="left">
+  <img src="https://github.com/iqbal-data/customer-segmentation-rfm-powerbi/blob/main/Images/Total_customer.png" alt="Bank Loan KPI Summary" width="180">
+</p>
+
 - **What it is:** The number of distinct customers who placed at least one order.
 - **Insight:** The customer base is mature. Every customer is aged 45 or older, with a median age of about 63. The base is split almost evenly between males (9,351) and females (9,133).
 
@@ -163,6 +160,11 @@ Four pages with a shared navigation panel:
 | 85–94 | $0.90M | 3.1% |
 | >94 | $0.04M | 0.1% |
 
+<p align="left">
+  <img src="https://github.com/iqbal-data/customer-segmentation-rfm-powerbi/blob/main/Images/Total_sale_age_band.png" alt="Bank Loan KPI Summary" width="340">
+</p>
+
+
 - **Insight:** Customers aged **55 to 74 generate about two-thirds (67%) of revenue**. Sales fall sharply after 75.
 
 ### 4) Sales by Country
@@ -174,6 +176,10 @@ Four pages with a shared navigation panel:
 | Germany | $2.89M | 1,780 | ≈ $1,626 |
 | France | $2.64M | 1,810 | ≈ $1,461 |
 | Canada | $1.98M | 1,571 | ≈ $1,259 |
+
+<p align="left">
+  <img src="https://github.com/iqbal-data/customer-segmentation-rfm-powerbi/blob/main/Images/sale_country.png" alt="Bank Loan KPI Summary" width="270">
+</p>
 
 - **Insight:** The US and Australia together bring in **about 63% of sales**. Australia has less than half the customers of the US but nearly the same revenue, because each Australian customer spends about **2x** as much.
 
@@ -192,6 +198,12 @@ Four pages with a shared navigation panel:
 | Hibernating | 1,455 | 7.9% | 0.2% |
 | Lost | 1,440 | 7.8% | 0.2% |
 | Need Attention | 287 | 1.6% | 0.1% |
+
+<p align="center">
+  <img src="https://github.com/iqbal-data/customer-segmentation-rfm-powerbi/blob/main/Images/frequency%20value.png" width="30%" alt="Frequency Value by Segment" />
+  <img src="https://github.com/iqbal-data/customer-segmentation-rfm-powerbi/blob/main/Images/Recency%20value.png" width="30%" alt="Monetary Value by Segment" />
+  <img src="https://github.com/iqbal-data/customer-segmentation-rfm-powerbi/blob/main/Images/Monetary%20value.png" width="30%" alt="Recency Value by Segment" />
+</p>
 
 > Segment figures were recalculated from the model's RFM scores and the score-to-segment table. Small differences from the dashboard visuals are possible where one score appears in two segments (see [Challenges Faced](#-challenges-faced)).
 
