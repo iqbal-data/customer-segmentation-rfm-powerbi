@@ -8,8 +8,8 @@
 > An interactive Power BI dashboard that shows **who the customers are**, **where the revenue comes from**, and **which customers to retain, grow or win back** using RFM segmentation.
 
 <p align="center">
-  <img src="https://github.com/iqbal-data/customer-segmentation-rfm-powerbi/blob/main/Images/Customer_analysis.png" width="433">
-  <img src="https://github.com/iqbal-data/customer-segmentation-rfm-powerbi/blob/main/Images/Customer_segmentation.png" width="433">
+  <img src="https://github.com/iqbal-data/customer-segmentation-rfm-powerbi/blob/main/Images/Customer_analysis.png" width="430">
+  <img src="https://github.com/iqbal-data/customer-segmentation-rfm-powerbi/blob/main/Images/Customer_segmentation.png" width="430">
 </p>
 
 ---
@@ -112,6 +112,7 @@ Sub-questions answered:
 
 ### 3. Feature engineering with DAX
 - **Age** calculated from `BirthDate`, **Age band** in 10-year buckets (45–54, 55–64, 65–74, 75–84, 85–94, >94).
+- For Creating RFM Table this Formula Is Used `RFM_data = SUMMARIZE(FactInternetSales,FactInternetSales[CustomerKey], "Recently Value", [Recency_Value], "Frequency Value", [Frequency_Value],"Monetary value", [Monetary_Value])`
 - **Recency** = days since the customer's last order. Formula Used `DATEDIFF([Last_Transcation_date],TODAY(),DAY)`
 - **Frequency** = distinct count of orders. Formula Used `DISTINCTCOUNT(FactInternetSales[SalesOrderNumber])`
 - **Monetary** = total sales per customer. Formula Used `CALCULATE(SUM(FactInternetSales[SalesAmount]),ALLEXCEPT(FactInternetSales,FactInternetSales[CustomerKey]))`
@@ -259,36 +260,40 @@ It also demonstrates an end-to-end Power BI workflow covering data cleaning, mod
 ## 💻 How to Download and Use the Project
 
 1. **Install Power BI Desktop** (free) from the [Microsoft website](https://powerbi.microsoft.com/desktop/). It runs on Windows.
-2. **Clone or download this repository**
-   ```bash
-   git clone https://github.com/<your-username>/<your-repo-name>.git
-   ```
-   Or click **Code → Download ZIP** on GitHub and extract it.
-3. **Place the data files** (`AdventureWorksDW.xlsx` and `RFM Table.xlsx`) in a folder on your computer.
-4. **Open `Customer_Analytics.pbix`** in Power BI Desktop.
-5. **Update the data source paths**
+2. **Place the data files** (`Cystomer_data.xlsx` and `RFM Table.xlsx`) in a folder on your computer.
+3. **Open `Customer_Analytics.pbix`** in Power BI Desktop.
+4. **Refresh** the report (**Home → Refresh**) and explore the pages using the navigation panel on the left.
+5. Use the **Product slicer** to filter, and open the **Description** page via the help button for definitions of RFM and the marketing actions.
+6. If Failed Any Issue Then Try **Update the data source paths**
    - Go to **Home → Transform data → Data source settings**.
    - Click **Change Source…** and point each file to your local copy.
    - Click **Close & Apply**.
-6. **Refresh** the report (**Home → Refresh**) and explore the pages using the navigation panel on the left.
-7. Use the **Product slicer** to filter, and open the **Description** page via the help button for definitions of RFM and the marketing actions.
 
 > 💡 **Tip:** If you only want a quick look, open the `.pbix` file without refreshing. The data is already stored inside the report.
 
+### Repository structure
+```
+├── Datasets/                    # Dashboard Tables and data
+├── images/                    # Dashboard screenshots
+├── Customer Analytics.pbix   # Dataset, data model, pivot tables, and dashboards
+└── README.md                  # Project documentation
+```
+
 ---
 
-## 👤 About Me
+## 👋 About Me
 
-Hi, I'm **[Your Name]**, an aspiring **Data Analyst** who enjoys turning data into clear stories and business decisions. I work with **Power BI, SQL, Excel and Python**, and I'm focused on building dashboards that people actually use.
+Hi, I'm **Iqbal Danish**, an aspiring **Data Analyst** passionate about turning raw data into clear, decision-ready insights.
 
-- 🎓 **Background:** [Your degree / course / certification]
-- 🔧 **Skills:** Power BI · DAX · Power Query · SQL · Excel · Data Visualisation
-- 🌱 **Currently learning:** [e.g. Python, Statistics, Advanced DAX]
-- 📍 **Based in:** [Your city, country]
+- 🎓 **Background:** Currently pursuing a Bachelor of Business Administration (BBA)
+- 🛠️ **Skills:** Excel, Statistics, Power BI, Python, SQL, and Interactive Dashboard Creation
+- 💼 **Interests:** Data Analytics, Business Intelligence, Data Storytelling, and Retail/E-commerce Operations
+- 🎯 **Currently:** Looking for a **Data Analyst** role.
 
-**Let's connect:**
-- 💼 LinkedIn: [your-linkedin-url]
-- 📧 Email: [your-email]
-- 🌐 Portfolio: [your-portfolio-url]
+**Let's connect**
 
-⭐ *If you found this project useful, please consider giving it a star!*
+- 💼 LinkedIn: _[your-linkedin-url]_
+- 🐙 GitHub: _[your-github-url]_
+- 📧 Email: _[your-email]_
+
+⭐ *If you found this project helpful, please consider giving the repository a star!*
